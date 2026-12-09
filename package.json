@@ -1,0 +1,11 @@
+{
+  "name": "college-event-registration-system",
+  "version": "2.0.0",
+  "description": "College Event Registration System with Django REST Backend and React SPA Frontend",
+  "scripts": {
+    "dev": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "install:frontend": "npm --prefix frontend install",
+    "server": "python manage.py runserver"
+  }
+}

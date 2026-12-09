@@ -1,0 +1,92 @@
+{% extends "admin/change_list.html" %}
+{% load i18n admin_urls static %}
+
+{% block content %}
+<!-- Student Demand Leaderboard & Administration Summary -->
+<div style="margin-bottom: 25px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); overflow: hidden;">
+    <!-- Summary Header -->
+    <div style="background: linear-gradient(135deg, #0a1e40 0%, #0f2b5c 100%); color: #ffffff; padding: 18px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+        <div>
+            <h2 style="margin: 0; font-size: 1.25rem; font-weight: 700; color: #ffffff; letter-spacing: -0.01em;">
+                📊 Student Demand Analytics &amp; Most Requested Events
+            </h2>
+            <p style="margin: 4px 0 0 0; font-size: 0.85rem; color: #cbd5e1;">
+                Aggregated student requests to assist college administrators in finalizing fest competitions &amp; activities.
+            </p>
+        </div>
+        <div style="background: rgba(255,255,255,0.15); padding: 8px 16px; border-radius: 20px; font-weight: 600; font-size: 0.88rem;">
+            Total Requests Received: <strong style="color: #fbbf24;">{{ total_missing_requests|default:"0" }}</strong>
+        </div>
+    </div>
+
+    <!-- Demand Summary Table -->
+    <div style="padding: 20px 24px;">
+        {% if demand_summary %}
+        <div style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.88rem;">
+                <thead>
+                    <tr style="border-bottom: 2px solid #e2e8f0; color: #64748b; text-transform: uppercase; font-size: 0.72rem; letter-spacing: 0.05em;">
+                        <th style="padding: 10px 14px;">Rank</th>
+                        <th style="padding: 10px 14px;">Requested Event / Competition</th>
+                        <th style="padding: 10px 14px;">Category</th>
+                        <th style="padding: 10px 14px; text-align: center;">Student Demand</th>
+                        <th style="padding: 10px 14px; text-align: center;">Pending Review</th>
+                        <th style="padding: 10px 14px; text-align: center;">Planned / Added</th>
+                        <th style="padding: 10px 14px; text-align: right;">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in demand_summary %}
+                    <tr style="border-bottom: 1px solid #f1f5f9; transition: background 0.15s ease;">
+                        <td style="padding: 12px 14px; font-weight: bold; color: #64748b;">
+                            {% if forloop.counter == 1 %}
+                                <span style="font-size: 1.1rem;">🥇</span> #1
+                            {% elif forloop.counter == 2 %}
+                                <span style="font-size: 1.1rem;">🥈</span> #2
+                            {% elif forloop.counter == 3 %}
+                                <span style="font-size: 1.1rem;">🥉</span> #3
+                            {% else %}
+                                #{{ forloop.counter }}
+                            {% endif %}
+                        </td>
+                        <td style="padding: 12px 14px; font-weight: 600; color: #0f172a; font-size: 0.95rem;">
+                            {{ item.event_name }}
+                        </td>
+                        <td style="padding: 12px 14px;">
+                            <span style="background: #e2e8f0; color: #334155; padding: 3px 10px; border-radius: 12px; font-size: 0.75rem; font-weight: 600;">
+                                {{ item.category }}
+                            </span>
+                        </td>
+                        <td style="padding: 12px 14px; text-align: center;">
+                            <span style="background: #ef4444; color: #ffffff; padding: 4px 12px; border-radius: 16px; font-weight: 700; font-size: 0.85rem; box-shadow: 0 2px 4px rgba(239, 68, 68, 0.2);">
+                                🔥 {{ item.total_requests }} student{% if item.total_requests != 1 %}s{% endif %}
+                            </span>
+                        </td>
+                        <td style="padding: 12px 14px; text-align: center; color: #d97706; font-weight: 600;">
+                            {{ item.pending_count }}
+                        </td>
+                        <td style="padding: 12px 14px; text-align: center; color: #16a34a; font-weight: 600;">
+                            {{ item.planned_count }}
+                        </td>
+                        <td style="padding: 12px 14px; text-align: right;">
+                            <a href="?q={{ item.event_name|urlencode }}" style="display: inline-block; background: #0d6efd; color: #ffffff; padding: 4px 12px; border-radius: 6px; text-decoration: none; font-size: 0.78rem; font-weight: 600;">
+                                View {{ item.total_requests }} Submissions &rarr;
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div style="text-align: center; padding: 25px 0; color: #64748b;">
+            <p style="margin: 0; font-size: 0.95rem;">No missing event suggestions submitted yet.</p>
+            <p style="margin: 4px 0 0 0; font-size: 0.82rem; color: #94a3b8;">When students submit requests on the homepage, the aggregated demand will appear here.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Regular Django Admin Changelist Table (List of Requests) -->
+{{ block.super }}
+{% endblock %}

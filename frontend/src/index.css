@@ -1,0 +1,304 @@
+/* Custom Global CSS for College Event Portal (React) */
+:root {
+  --primary-blue: #0d6efd;
+  --primary-hover: #0b5ed7;
+  --navy-blue: #0f2b5c;
+  --navy-dark: #0a1e40;
+  --light-blue-bg: #eff6ff;
+  --body-bg: #f8fafc;
+  --card-border: #e2e8f0;
+  --text-dark: #1e293b;
+  --text-muted: #64748b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--body-bg);
+  color: var(--text-dark);
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex: 1 0 auto;
+}
+
+/* Top University Header Strip */
+.top-strip {
+  background-color: var(--navy-dark);
+  color: #cbd5e1;
+  font-size: 0.82rem;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Navbar */
+.college-navbar {
+  background-color: #ffffff;
+  box-shadow: 0 2px 8px rgba(15, 43, 92, 0.08);
+  border-bottom: 2px solid #e2e8f0;
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+}
+
+.brand-icon-box {
+  width: 40px;
+  height: 40px;
+  background-color: var(--primary-blue);
+  color: #ffffff;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  box-shadow: 0 2px 6px rgba(13, 110, 253, 0.3);
+}
+
+.nav-link {
+  font-weight: 500;
+  color: #334155 !important;
+  padding: 8px 16px !important;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-link:hover, .nav-link.active {
+  color: var(--primary-blue) !important;
+  background-color: var(--light-blue-bg);
+}
+
+.btn-college-blue {
+  background-color: var(--primary-blue);
+  color: #ffffff;
+  font-weight: 600;
+  padding: 9px 20px;
+  border-radius: 6px;
+  border: 1px solid var(--primary-blue);
+  transition: all 0.2s ease;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.btn-college-blue:hover {
+  background-color: var(--primary-hover);
+  border-color: var(--primary-hover);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(13, 110, 253, 0.25);
+}
+
+.btn-college-outline {
+  background-color: #ffffff;
+  color: var(--primary-blue);
+  font-weight: 600;
+  padding: 8px 18px;
+  border-radius: 6px;
+  border: 1.5px solid var(--primary-blue);
+  transition: all 0.2s ease;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.btn-college-outline:hover {
+  background-color: var(--light-blue-bg);
+  color: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+
+/* Hero Banner */
+.college-hero {
+  background: linear-gradient(135deg, #0f2b5c 0%, #1e40af 100%);
+  color: #ffffff;
+  padding: 50px 0 45px 0;
+  margin-bottom: 40px;
+}
+
+.college-hero h1 {
+  font-weight: 700;
+  font-size: 2.4rem;
+  letter-spacing: -0.5px;
+}
+
+.college-hero p {
+  color: #e2e8f0;
+  font-size: 1.1rem;
+}
+
+/* Event Cards */
+.event-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  border: 1px solid var(--card-border);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.event-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(15, 43, 92, 0.1);
+}
+
+.event-card-img-wrapper {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+  background-color: #e2e8f0;
+}
+
+.event-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.event-card:hover .event-card-img {
+  transform: scale(1.04);
+}
+
+.event-date-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(4px);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--navy-blue);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.event-card-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.event-title {
+  font-size: 1.22rem;
+  font-weight: 700;
+  color: var(--navy-blue);
+  margin-bottom: 8px;
+  line-height: 1.35;
+}
+
+.event-desc {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-bottom: 16px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.event-meta-info {
+  background-color: var(--light-blue-bg);
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  color: var(--navy-blue);
+  margin-bottom: 18px;
+}
+
+.event-meta-info i {
+  color: var(--primary-blue);
+  margin-right: 6px;
+}
+
+.custom-input {
+  border-radius: 8px;
+  border: 1.5px solid var(--card-border);
+  padding: 10px 14px;
+  font-size: 0.95rem;
+}
+
+.custom-input:focus {
+  border-color: var(--primary-blue);
+  box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
+}
+
+.registration-box {
+  background-color: #ffffff;
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.transition-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.transition-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+}
+
+/* College Footer */
+.college-footer {
+  background-color: var(--navy-dark);
+  color: #cbd5e1;
+  padding: 45px 0 25px 0;
+  margin-top: auto;
+  border-top: 3px solid var(--primary-blue);
+}
+
+.college-footer h5 {
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin-bottom: 16px;
+}
+
+.college-footer a {
+  color: #94a3b8;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.college-footer a:hover {
+  color: #ffffff;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background-color: #ffffff !important;
+  }
+}

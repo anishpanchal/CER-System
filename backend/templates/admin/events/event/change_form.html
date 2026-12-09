@@ -1,0 +1,26 @@
+{% extends "admin/change_form.html" %}
+
+{% block admin_change_form_document_ready %}
+{{ block.super }}
+<script>
+(function() {
+    document.addEventListener('DOMContentLoaded', function() {
+        var form = document.getElementById('event_form');
+        if (!form) return;
+        var submitted = false;
+        form.addEventListener('submit', function(e) {
+            if (submitted) {
+                e.preventDefault();
+                return false;
+            }
+            submitted = true;
+            var buttons = form.querySelectorAll('input[type="submit"], button[type="submit"]');
+            buttons.forEach(function(btn) {
+                btn.style.opacity = '0.65';
+                btn.style.pointerEvents = 'none';
+            });
+        });
+    });
+})();
+</script>
+{% endblock %}
